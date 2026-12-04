@@ -108,6 +108,8 @@ main{padding:22px 0 40px}
 .minfo .orig{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.5}
 .mwa{display:inline-flex;align-items:center;gap:9px;margin-top:18px;background:#1FA855;color:#fff;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;text-decoration:none;min-height:46px}
 .mwa:hover{background:#178a46}
+.msrc{display:inline-flex;align-items:center;margin-top:10px;margin-left:10px;color:var(--gold);font-size:13px;text-decoration:none;border-bottom:1px solid var(--gold)}
+.msrc:hover{opacity:.8}
 .mnote{margin-top:12px;font-size:12px;color:var(--muted)}
 
 /* ===== floating whatsapp ===== */
@@ -204,6 +206,7 @@ const I18N = {
     all:"All", cats:{sets:"Sets",bracelets:"Bracelets & Bangles",earrings:"Earrings",necklaces:"Necklaces",rings:"Rings"},
     search:"Search products…", styles:"{n} styles", moq:"MOQ", pcs:"pc(s)",
     inquire:"Inquire on WhatsApp", inquireShort:"Inquire", item:"Item No.", cat:"Category",
+    src:"View source on 1688",
     waFloat:"WhatsApp Inquiry",
     waMsg:"Hi! I'm interested in this item from your catalog: {name} (Item No. {id}). Please send me the wholesale price and MOQ. Thanks!",
     waGeneric:"Hi! I'm browsing your stainless steel bear jewelry catalog. Please send me your latest wholesale price list. Thanks!",
@@ -220,6 +223,7 @@ const I18N = {
     all:"全部", cats:{sets:"小熊套装",bracelets:"小熊手饰",earrings:"小熊耳饰",necklaces:"小熊项链",rings:"小熊戒指"},
     search:"搜索产品…", styles:"{n} 款", moq:"起订", pcs:"件",
     inquire:"WhatsApp 询价", inquireShort:"询价", item:"货号", cat:"分类",
+    src:"查看1688货源",
     waFloat:"WhatsApp 询价",
     waMsg:"您好！我对目录中的这款产品感兴趣：{name}（货号 {id}）。请发我批发报价和起订量，谢谢！",
     waGeneric:"您好！我正在浏览小熊不锈钢首饰目录，请发我最新批发报价单，谢谢！",
@@ -236,6 +240,7 @@ const I18N = {
     all:"Todos", cats:{sets:"Conjuntos",bracelets:"Pulseras y Brazaletes",earrings:"Aretes",necklaces:"Collares",rings:"Anillos"},
     search:"Buscar productos…", styles:"{n} modelos", moq:"Pedido mín.", pcs:"pza(s)",
     inquire:"Consultar por WhatsApp", inquireShort:"Consultar", item:"N.º de artículo", cat:"Categoría",
+    src:"Ver fuente en 1688",
     waFloat:"Consulta WhatsApp",
     waMsg:"¡Hola! Me interesa este artículo de su catálogo: {name} (N.º {id}). ¿Podrían enviarme el precio mayorista y el pedido mínimo? ¡Gracias!",
     waGeneric:"¡Hola! Estoy viendo su catálogo de joyería de osito en acero inoxidable. ¿Podrían enviarme su lista de precios mayoristas? ¡Gracias!",
@@ -334,6 +339,7 @@ function openModal(pid, imgIdx){
     + '<dl class="mmeta"><dt>'+esc(t.moq)+'</dt><dd>'+esc(p.moq||"1")+' '+t.pcs+'</dd>'
     + '<dt>'+esc(t.item)+'</dt><dd>'+esc(p.id)+'</dd></dl>'
     + '<a class="mwa" href="'+waLink(t.waMsg.replace("{name}", nameOf(p)).replace("{id}", p.id))+'" target="_blank" rel="noopener">'+waIcon+esc(t.inquire)+'</a>'
+    + '<a class="msrc" href="https://detail.1688.com/offer/'+esc(p.id)+'.html" target="_blank" rel="noopener">'+esc(t.src)+'</a>'
     + '<p class="mnote">'+esc(t.priceNote)+'</p>'
     + '</div>';
   $("#overlay").classList.add("open");
