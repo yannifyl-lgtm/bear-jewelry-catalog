@@ -172,6 +172,25 @@ main{padding:22px 0 40px}
 .g-arrow.next{right:14px}
 .g-counter{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:13px;z-index:3}
 
+/* ===== packaging showcase ===== */
+.pack{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--paper))}
+.pack .wrap{padding-top:26px;padding-bottom:26px}
+.pack-head{margin:0 0 14px}
+.pack-head h2{font-family:Georgia,"Songti SC","SimSun",serif;font-weight:400;font-size:22px}
+.pack-sub{margin-top:6px;color:var(--muted);font-size:13.5px;max-width:64ch}
+.pack-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.pack-grid{grid-template-columns:1fr 1fr}}
+.pack-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pack-main{aspect-ratio:1/1;background:var(--wash);overflow:hidden}
+.pack-main img{width:100%;height:100%;object-fit:cover}
+.pack-thumbs{display:flex;gap:8px;padding:10px 12px 0}
+.pack-thumbs button{width:56px;height:56px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;flex:none;background:var(--wash)}
+.pack-thumbs button.on{border-color:var(--gold)}
+.pack-thumbs img{width:100%;height:100%;object-fit:cover}
+.pack-info{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 14px}
+.pack-name{font-size:14px;font-weight:600}
+.pack-tag{font-size:11.5px;color:var(--gold);border:1px solid var(--gold-soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
+
 /* ===== footer ===== */
 footer{border-top:1px solid var(--line);background:var(--wash)}
 footer .wrap{padding:22px 16px 26px;color:var(--muted);font-size:12.5px;line-height:1.7}
@@ -206,6 +225,34 @@ footer a{color:var(--gold)}
       <img src="images/989355607319_1.jpg" alt="">
       <img src="images/1056342997237_1.jpg" alt="">
       <img src="images/1031675171470_1.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="pack" id="packSection">
+  <div class="wrap">
+    <div class="pack-head">
+      <h2 id="packTitle"></h2>
+      <p class="pack-sub" id="packSub"></p>
+    </div>
+    <div class="pack-grid">
+      <div class="pack-card">
+        <div class="pack-main"><img id="packMain0" src="images/packaging/card_combo.jpg" alt=""></div>
+        <div class="pack-thumbs" data-main="packMain0">
+          <button data-src="images/packaging/card_combo.jpg" class="on"><img src="images/packaging/card_combo.jpg" alt=""></button>
+          <button data-src="images/packaging/card_front.jpg"><img src="images/packaging/card_front.jpg" alt=""></button>
+          <button data-src="images/packaging/card_back.jpg"><img src="images/packaging/card_back.jpg" alt=""></button>
+        </div>
+        <div class="pack-info"><span class="pack-name" id="packName0"></span><span class="pack-tag" id="packTag"></span></div>
+      </div>
+      <div class="pack-card">
+        <div class="pack-main"><img id="packMain1" src="images/packaging/pouch_front.jpg" alt=""></div>
+        <div class="pack-thumbs" data-main="packMain1">
+          <button data-src="images/packaging/pouch_front.jpg" class="on"><img src="images/packaging/pouch_front.jpg" alt=""></button>
+          <button data-src="images/packaging/pouch_back.jpg"><img src="images/packaging/pouch_back.jpg" alt=""></button>
+        </div>
+        <div class="pack-info"><span class="pack-name" id="packName1"></span><span class="pack-tag" id="packTag2"></span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -299,7 +346,12 @@ const I18N = {
     priceNote:"Contact us on WhatsApp for wholesale pricing.",
     empty:"No matching products. Try another keyword.",
     foot:'Wholesale inquiries welcome · Mixed batches supported · OEM custom orders · Contact us on WhatsApp: <a href="https://wa.me/8613016016954" target="_blank" rel="noopener">+86 130 1601 6954</a>',
-    docTitle:"Bear Steel Jewelry · Wholesale Catalog"
+    docTitle:"Bear Steel Jewelry · Wholesale Catalog",
+    packTitle:"Packaging Options",
+    packSub:"Packaging can be provided on request and quoted separately. OEM custom packaging welcome.",
+    packCard:"Earring Display Card",
+    packPouch:"Velvet Jewelry Pouch",
+    packTag:"Available on request"
   },
   zh:{
     brand:"小熊不锈钢首饰",
@@ -323,7 +375,12 @@ const I18N = {
     priceNote:"批发报价请通过 WhatsApp 联系我们。",
     empty:"没有匹配的产品，换个关键词试试。",
     foot:'欢迎批发询价 · 支持混批 · 支持 OEM 定制 · WhatsApp 联系：<a href="https://wa.me/8613016016954" target="_blank" rel="noopener">+86 130 1601 6954</a>',
-    docTitle:"小熊不锈钢首饰 · 批发目录"
+    docTitle:"小熊不锈钢首饰 · 批发目录",
+    packTitle:"可选包装",
+    packSub:"包装可按需提供，费用另报价；支持 OEM 定制包装。",
+    packCard:"耳饰展示卡纸",
+    packPouch:"丝绒首饰袋",
+    packTag:"按需提供"
   },
   es:{
     brand:"Joyería de Osito",
@@ -347,7 +404,12 @@ const I18N = {
     priceNote:"Contáctenos por WhatsApp para precios mayoristas.",
     empty:"No hay productos que coincidan. Prueba otra palabra.",
     foot:'Consultas mayoristas bienvenidas · Se admiten lotes mixtos · Pedidos OEM · WhatsApp: <a href="https://wa.me/8613016016954" target="_blank" rel="noopener">+86 130 1601 6954</a>',
-    docTitle:"Joyería de Osito · Catálogo Mayorista"
+    docTitle:"Joyería de Osito · Catálogo Mayorista",
+    packTitle:"Opciones de embalaje",
+    packSub:"El embalaje está disponible a solicitud, con costo aparte. Embalaje OEM personalizado bienvenido.",
+    packCard:"Tarjeta para aretes",
+    packPouch:"Bolsa de terciopelo",
+    packTag:"Bajo pedido"
   }
 };
 
@@ -434,6 +496,12 @@ function render(){
   $("#foot").innerHTML = t.foot + "<br>© 2026 · " + esc(t.brand);
   $("#waFloatLabel").textContent = t.waFloat;
   $("#waFloat").href = waLink(t.waGeneric);
+  $("#packTitle").textContent = t.packTitle;
+  $("#packSub").textContent = t.packSub;
+  $("#packName0").textContent = t.packCard;
+  $("#packName1").textContent = t.packPouch;
+  $("#packTag").textContent = t.packTag;
+  $("#packTag2").textContent = t.packTag;
   document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on", b.dataset.lang===lang));
 
   $("#btnCatalog").textContent = t.viewCatalog;
@@ -579,6 +647,15 @@ $("#content").addEventListener("click", e=>{
 $("#mbody").addEventListener("click", e=>{
   const th = e.target.closest(".thumbs button");
   if(th && modalUid){ openModal(modalUid, Number(th.dataset.i)); }
+});
+document.querySelectorAll(".pack-thumbs").forEach(box=>{
+  box.addEventListener("click", e=>{
+    const b = e.target.closest("button[data-src]");
+    if(!b) return;
+    const main = document.getElementById(box.dataset.main);
+    if(main) main.src = b.dataset.src;
+    box.querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b));
+  });
 });
 $("#modalX").addEventListener("click", closeModal);
 $("#overlay").addEventListener("click", e=>{ if(e.target===e.currentTarget) closeModal(); });
